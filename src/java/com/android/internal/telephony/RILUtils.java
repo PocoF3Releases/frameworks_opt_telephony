@@ -5859,10 +5859,14 @@ public class RILUtils {
         }
 
         logd("Radio Hal Version = " + radioHalVersion.toString());
-        if (radioHalVersion.greaterOrEqual(RIL.RADIO_HAL_VERSION_1_6)) {
+        if (radioHalVersion.greaterOrEqual(RIL.RADIO_HAL_VERSION_1_5)) {
+            // RIL turns the bitmask into a preferred network mode for 1.5. There is a mode for
+            // everything but 2G, so users can turn 2G off there as well.
             caps.add(CAPABILITY_USES_ALLOWED_NETWORK_TYPES_BITMASK);
             logd("CAPABILITY_USES_ALLOWED_NETWORK_TYPES_BITMASK");
+        }
 
+        if (radioHalVersion.greaterOrEqual(RIL.RADIO_HAL_VERSION_1_6)) {
             if (!modemReducedFeatureSet1) {
                 caps.add(CAPABILITY_SECONDARY_LINK_BANDWIDTH_VISIBLE);
                 logd("CAPABILITY_SECONDARY_LINK_BANDWIDTH_VISIBLE");

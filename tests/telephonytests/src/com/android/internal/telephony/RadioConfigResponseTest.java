@@ -35,7 +35,7 @@ public class RadioConfigResponseTest {
         Set<String> caps = RILUtils.getCaps(RIL.RADIO_HAL_VERSION_1_5, false);
         assertFalse(
                 caps.contains(TelephonyManager.CAPABILITY_SECONDARY_LINK_BANDWIDTH_VISIBLE));
-        assertFalse(
+        assertTrue(
                 caps.contains(TelephonyManager.CAPABILITY_USES_ALLOWED_NETWORK_TYPES_BITMASK));
         assertFalse(
                 caps.contains(
