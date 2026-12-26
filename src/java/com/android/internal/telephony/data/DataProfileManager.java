@@ -693,6 +693,8 @@ public class DataProfileManager extends Handler {
                 .setProtocol(ApnSetting.PROTOCOL_IPV4V6)
                 .setRoamingProtocol(ApnSetting.PROTOCOL_IPV4V6)
                 .setApnName(apn)
+                .setUser("")
+                .setPassword("")
                 .setApnTypeBitmask(apnTypeBitmask)
                 .setCarrierEnabled(true)
                 .setApnSetId(Telephony.Carriers.MATCH_ALL_APN_SET_ID)
